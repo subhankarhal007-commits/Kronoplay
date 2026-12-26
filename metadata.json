@@ -1,0 +1,6 @@
+{
+  "name": "Kronoplay",
+  "description": "A clean, fast gaming and social utility hub with sensitivity conversion, crosshair design, squad balancing, tournament brackets, reaction warmup, gamer tag styling, session scheduling, and shareable player cards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
