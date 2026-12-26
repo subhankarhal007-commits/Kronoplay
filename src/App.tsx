@@ -119,6 +119,33 @@ export default function App() {
     saveVault(vault);
   }, [vault]);
 
+  useEffect(() => {
+    const pageUrl = window.location.origin + window.location.pathname;
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = pageUrl;
+
+    let ogUrl = document.querySelector('meta[property="og:url"]') as HTMLMetaElement | null;
+    if (!ogUrl) {
+      ogUrl = document.createElement('meta');
+      ogUrl.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrl);
+    }
+    ogUrl.content = pageUrl;
+
+    let ogImage = document.querySelector('meta[property="og:image"]') as HTMLMetaElement | null;
+    if (!ogImage) {
+      ogImage = document.createElement('meta');
+      ogImage.setAttribute('property', 'og:image');
+      document.head.appendChild(ogImage);
+    }
+    ogImage.content = `${window.location.origin}${HUB_IMAGES.heroLounge}`;
+  }, []);
+
   const categoryTools = useMemo(
     () => TOOLS.filter((t) => t.category === activeCategory),
     [activeCategory]
